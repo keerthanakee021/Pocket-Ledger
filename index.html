@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PocketLedger – Login</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body">
+<main class="auth-wrap">
+  <section class="auth-intro">
+    <h1>PocketLedger</h1>
+    <p>Know where every rupee goes. Track income, expenses, bills and savings in one place.</p>
+  </section>
+
+  <section class="auth-card">
+    <div class="tabs" role="tablist">
+      <button class="tab active" id="tabLogin" type="button">Log in</button>
+      <button class="tab" id="tabSignup" type="button">Create account</button>
+    </div>
+
+    <form id="loginForm" autocomplete="on">
+      <label>Email
+        <input type="email" id="loginEmail" required placeholder="you@example.com">
+      </label>
+      <label>Password
+        <input type="password" id="loginPass" required placeholder="Your password">
+      </label>
+      <p class="form-error" id="loginErr" role="alert"></p>
+      <button class="btn primary" type="submit">Log in</button>
+      <p class="muted center">No account yet? <a href="#" id="toSignup">Create one</a></p>
+    </form>
+
+    <form id="signupForm" hidden autocomplete="on">
+      <label>Your name
+        <input type="text" id="signName" required placeholder="e.g. Ananya">
+      </label>
+      <label>Email
+        <input type="email" id="signEmail" required placeholder="you@example.com">
+      </label>
+      <label>Password
+        <input type="password" id="signPass" required minlength="6" placeholder="At least 6 characters">
+      </label>
+      <label>Confirm password
+        <input type="password" id="signPass2" required minlength="6" placeholder="Type it again">
+      </label>
+      <p class="form-error" id="signErr" role="alert"></p>
+      <button class="btn primary" type="submit">Create account</button>
+      <p class="muted center">Already registered? <a href="#" id="toLogin">Log in</a></p>
+    </form>
+  </section>
+</main>
+<script src="js/auth.js"></script>
+</body>
+</html>

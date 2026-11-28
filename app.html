@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PocketLedger</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="brand">PocketLedger</div>
+  <div class="who">
+    <div class="who-name" id="userName">—</div>
+    <div class="who-time" id="clock"></div>
+  </div>
+</header>
+
+<div class="overlay" id="overlay"></div>
+<nav class="drawer" id="drawer" aria-label="Main menu">
+  <button class="nav-item active" data-view="dashboard">Home</button>
+  <button class="nav-item" data-view="add">Add transactions</button>
+  <button class="nav-item" data-view="activity">Expense activity</button>
+  <button class="nav-item" data-view="bills">Bills tracker</button>
+  <button class="nav-item" data-view="savings">Savings tracker</button>
+  <button class="nav-item logout" id="logoutBtn">Log out</button>
+</nav>
+
+<main class="page">
+
+  <!-- HOME -->
+  <section class="view" id="view-dashboard">
+    <blockquote class="note" id="quote"></blockquote>
+
+    <div class="hero">
+      <div class="hero-label">Remaining balance this month</div>
+      <div class="hero-amount" id="sRemaining">₹0</div>
+      <div class="hero-sub" id="sRemainingSub">Salary + extra income − expenses − paid bills − savings</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span>Monthly salary</span><b id="sSalary">₹0</b></div>
+      <div class="stat"><span>Income this month (extra)</span><b id="sIncome" class="pos">₹0</b></div>
+      <div class="stat"><span>Expenses this month</span><b id="sExpense" class="neg">₹0</b></div>
+      <div class="stat"><span>Spent today (everything)</span><b id="sToday">₹0</b></div>
+      <div class="stat"><span>Pending bills</span><b id="sPending" class="warn">₹0</b><small id="sPendingCount"></small></div>
+    </div>
+
+    <div class="grid2">
+      <section class="panel">
+        <h2>Monthly salary</h2>
+        <form id="salaryForm" class="row">
+          <input type="number" id="salaryInput" min="0" step="0.01" required placeholder="Enter monthly salary">
+          <button class="btn primary" type="submit">Save salary</button>
+        </form>
+        <p class="muted" id="salaryHint"></p>
+
+        <h2 class="mt">Wishlist</h2>
+        <form id="wishForm" class="row wrap">
+          <input type="text" id="wishText" required placeholder="What do you wish for?">
+          <input type="number" id="wishAmt" min="0" step="0.01" required placeholder="Expected amount">
+          <button class="btn primary" type="submit">Add wish</button>
+        </form>
+        <ul class="wishes" id="wishList"></ul>
+        <p class="muted" id="wishTotal"></p>
+      </section>
+
+      <section class="panel">
+        <div class="cal-head">
+          <button class="icon-btn" id="calPrev" aria-label="Previous month">‹</button>
+          <h2 id="calTitle"></h2>
+          <button class="icon-btn" id="calNext" aria-label="Next month">›</button>
+        </div>
+        <div class="cal" id="cal"></div>
+        <div class="legend"><i class="dot d-tx"></i> Transaction <i class="dot d-bill"></i> Bill due</div>
+        <div class="day-detail" id="dayDetail">Tap a date to see what happened that day.</div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ADD TRANSACTIONS -->
+  <section class="view" id="view-add" hidden>
+    <h1>Add transactions</h1>
+    <section class="panel">
+      <form id="txForm" class="form-grid">
+        <div class="seg full" role="radiogroup" aria-label="Type">
+          <label><input type="radio" name="txType" value="expense" checked><span>Expense</span></label>
+          <label><input type="radio" name="txType" value="income"><span>Income</span></label>
+        </div>
+        <label>Category <select id="txCat" required></select></label>
+        <label>Amount (₹) <input type="number" id="txAmt" min="0.01" step="0.01" required placeholder="0.00"></label>
+        <label>Date <input type="date" id="txDate" required></label>
+        <label>Note <input type="text" id="txNote" placeholder="Optional, e.g. lunch with team"></label>
+        <button class="btn primary full" type="submit">Add transaction</button>
+      </form>
+    </section>
+    <h2 class="sub">Recent transactions</h2>
+    <div class="list" id="txList"></div>
+  </section>
+
+  <!-- EXPENSE ACTIVITY -->
+  <section class="view" id="view-activity" hidden>
+    <h1>Expense activity</h1>
+    <div class="seg" id="rangeSeg">
+      <label><input type="radio" name="range" value="daily" checked><span>Daily</span></label>
+      <label><input type="radio" name="range" value="weekly"><span>Weekly</span></label>
+      <label><input type="radio" name="range" value="monthly"><span>Monthly</span></label>
+    </div>
+    <section class="panel">
+      <div class="act-total"><span id="actLabel"></span><b id="actTotal"></b></div>
+      <div class="bars" id="bars"></div>
+    </section>
+    <div class="grid2">
+      <section class="panel"><h2>By category</h2><div id="catBreak"></div></section>
+      <section class="panel"><h2>Expenses in this period</h2><div class="list" id="actList"></div></section>
+    </div>
+  </section>
+
+  <!-- BILLS -->
+  <section class="view" id="view-bills" hidden>
+    <h1>Bills tracker</h1>
+    <section class="panel">
+      <form id="billForm" class="form-grid">
+        <label>Category
+          <select id="billCat" required>
+            <option>Electricity</option><option>Water</option><option>Internet</option><option>Phone</option>
+            <option>Rent</option><option>Insurance</option><option>EMI / Loan</option><option>Subscription</option><option>Other</option>
+          </select>
+        </label>
+        <label>Bill name <input type="text" id="billName" required placeholder="e.g. BESCOM bill"></label>
+        <label>Amount (₹) <input type="number" id="billAmt" min="0.01" step="0.01" required placeholder="0.00"></label>
+        <label>Due date <input type="date" id="billDate" required></label>
+        <button class="btn primary full" type="submit">Add bill</button>
+      </form>
+    </section>
+    <h2 class="sub">Recent bills</h2>
+    <div class="list" id="billList"></div>
+  </section>
+
+  <!-- SAVINGS -->
+  <section class="view" id="view-savings" hidden>
+    <h1>Savings tracker</h1>
+    <section class="panel">
+      <form id="saveForm" class="form-grid">
+        <label>Amount to save (₹) <input type="number" id="saveAmt" min="0.01" step="0.01" required placeholder="0.00"></label>
+        <label>Purpose <input type="text" id="savePurpose" required placeholder="e.g. New laptop"></label>
+        <button class="btn primary full" type="submit">Add saving</button>
+      </form>
+      <p class="muted" id="saveTotal"></p>
+    </section>
+    <h2 class="sub">Recent savings</h2>
+    <div class="list" id="saveList"></div>
+  </section>
+
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
